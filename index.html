@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Voidhaul</title>
+<meta name="claude:search" content="Voidhaul is a pixel-art space cargo management game with horror action. You run a small freight company on a large scrollable star map, load cargo by dragging crates into a hold grid, upgrade ships and your home port, and fight biomechanical aliens in dark top-down twin-stick battles with a boss. Dark sci-fi horror look with heavy pixel gore, story dialogue and choices, playable on desktop and phone.">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;cursor:crosshair}
+#nm{position:fixed;display:none;box-sizing:border-box;background:#0b0c13;color:#f5d46b;border:1px solid #a4621b;font-family:monospace;font-weight:bold;letter-spacing:2px;text-transform:uppercase;padding:0 6px;outline:none}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#f2a93b;font:bold 14px monospace;letter-spacing:3px;background:#06060a}
+#rot{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;color:#ded8c6;font:bold 15px monospace;background:#06060a;padding:24px;line-height:1.6}
+@media (orientation:portrait) and (max-width:700px){#rot{display:flex}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="load">VOIDHAUL // CHARTING SECTOR...</div>
+<div id="rot">VOIDHAUL<br><br>ROTATE YOUR PHONE<br>TO LANDSCAPE</div>
+<script src="core.js?v=24"></script>
+<script src="art.js?v=24"></script>
+<script src="data.js?v=24"></script>
+<script src="game.js?v=24"></script>
+<script src="map.js?v=24"></script>
+<script src="cargo.js?v=24"></script>
+<script src="action.js?v=24"></script>
+<script src="ui.js?v=24"></script>
+<script>
+{
+  try { const g = localStorage.getItem('vh_gore'); if (g) G.gore = g; } catch (e) {}
+  resize();
+  setTimeout(() => {
+    MapScene.init();
+    document.getElementById('load').style.display = 'none';
+    TitleScene.enter();
+    requestAnimationFrame(loop);
+  }, 30);
+}
+</script>
+</body>
+</html>
